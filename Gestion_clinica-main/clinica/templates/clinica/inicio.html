@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - Clínica</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f1f5f9 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(30, 64, 175, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(147, 197, 253, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 0;
+            border: none;
+            box-shadow: none;
+            padding: 60px 20px;
+            margin: 0;
+            animation: slideUp 0.8s ease-out;
+            flex: 1;
+            width: 100%;
+            min-height: calc(100vh - 200px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-title {
+            background: linear-gradient(45deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(30, 64, 175, 0.1));
+            }
+            to {
+                filter: drop-shadow(0 0 30px rgba(30, 64, 175, 0.2));
+            }
+        }
+
+        .welcome-subtitle {
+            color: #64748b;
+            font-weight: 500;
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            text-shadow: none;
+        }
+
+        .clinic-icon {
+            font-size: 4rem;
+            background: linear-gradient(45deg, #1e40af, #3b82f6, #06b6d4, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .menu-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            border-radius: 20px;
+            padding: 30px;
+            text-decoration: none;
+            color: #1e293b;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 180px;
+            justify-content: center;
+        }
+
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(30, 64, 175, 0.05), transparent);
+            transition: left 0.6s;
+        }
+
+        .menu-card:hover::before {
+            left: 100%;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(30, 64, 175, 0.15);
+            background: rgba(255, 255, 255, 0.98);
+            color: #1e293b;
+            text-decoration: none;
+            border-color: #3b82f6;
+        }
+
+        .menu-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-card:hover .menu-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .menu-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 0;
+            text-shadow: none;
+        }
+
+        .card-patients {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.05), rgba(147, 197, 253, 0.08));
+        }
+
+        .card-patients .menu-icon {
+            color: #3b82f6;
+        }
+
+        .card-doctors {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(52, 211, 153, 0.08));
+        }
+
+        .card-doctors .menu-icon {
+            color: #10b981;
+        }
+
+        .card-specialties {
+            background: linear-gradient(135deg, rgba(245, 101, 101, 0.05), rgba(251, 146, 60, 0.08));
+        }
+
+        .card-specialties .menu-icon {
+            color: #f59e0b;
+        }
+
+        .card-appointments {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(167, 139, 250, 0.08));
+        }
+
+        .card-appointments .menu-icon {
+            color: #8b5cf6;
+        }
+
+        .floating-elements {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(30, 64, 175, 0.03);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.6;
+            }
+        }
+
+        /* FOOTER STYLES */
+        .footer {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #475569 100%);
+            color: white;
+            margin-top: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                        linear-gradient(-45deg, rgba(16, 185, 129, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .footer-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px 0;
+        }
+
+        .footer-section {
+            margin-bottom: 30px;
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .footer-title i {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(5px);
+        }
+
+        .contact-icon {
+            font-size: 1.3rem;
+            color: #3b82f6;
+            width: 30px;
+            text-align: center;
+        }
+
+        .contact-text {
+            color: #cbd5e1;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        .contact-text strong {
+            color: #e2e8f0;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #475569, transparent);
+            margin: 30px 0;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid rgba(71, 85, 105, 0.3);
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #3b82f6, #06b6d4, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .footer-description {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            white-space: nowrap;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 50%;
+            color: #3b82f6;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-link:hover {
+            background: #3b82f6;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(71, 85, 105, 0.2);
+            color: #cbd5e1;
+        }
+
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-day {
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .schedule-time {
+            color: #3b82f6;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 30px 15px;
+                min-height: calc(100vh - 150px);
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 0 10px;
+            }
+
+            .welcome-title {
+                font-size: 2.5rem;
+            }
+
+            .menu-card {
+                min-height: 150px;
+                padding: 25px;
+            }
+
+            .footer-content {
+                padding: 15px 0 10px;
+            }
+
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 8px;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-description {
+                white-space: normal;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .menu-grid {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: none;
+                padding: 0 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <div class="container-fluid" style="flex: 1; display: flex; flex-direction: column; padding: 0;">
+        <div class="main-container">
+            <div class="text-center mb-5">
+                <div class="clinic-icon">
+                    <i class="bi bi-hospital"></i>
+                </div>
+                <h1 class="welcome-title display-3">Bienvenido a la Clínica</h1>
+                <p class="welcome-subtitle">Sistema de gestión de pacientes, doctores y citas</p>
+            </div>
+
+            <div class="menu-grid">
+
+                <a href="{% url 'lista_pacientes' %}" class="menu-card card-patients">
+                    <div class="menu-icon">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+                    <h3 class="menu-title">Pacientes</h3>
+                </a>
+
+                <a href="{% url 'lista_doctores' %}" class="menu-card card-doctors">
+                    <div class="menu-icon">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+                    <h3 class="menu-title">Doctores</h3>
+                </a>
+
+                <a href="{% url 'lista_especialidades' %}" class="menu-card card-specialties">
+                    <div class="menu-icon">
+                        <i class="bi bi-heart-pulse-fill"></i>
+                    </div>
+                    <h3 class="menu-title">Especialidades</h3>
+                </a>
+
+                <a href="{% url 'lista_citas' %}" class="menu-card card-appointments">
+                    <div class="menu-icon">
+                        <i class="bi bi-calendar-check-fill"></i>
+                    </div>
+                    <h3 class="menu-title">Citas</h3>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER SIMPLIFICADO -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-12">
+                        <div class="text-center">
+                            <h3 class="footer-title justify-content-center">
+                                <i class="bi bi-heart-pulse"></i>
+                                Clínica MedCenter
+                            </h3>
+                            <p class="footer-description">
+                                Atención médica integral con tecnología avanzada y especialistas comprometidos con el bienestar de sus pacientes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright Footer -->
+        <div class="footer-bottom">
+            © 2024 Clínica MedCenter. Todos los derechos reservados. | Sistema de gestión médica
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

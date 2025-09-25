@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #4a90e2;
+            --accent-color: #00c851;
+            --text-color: #2d3748;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --error-color: #e53e3e;
+            --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f1f8e9 50%, #fff3e0 100%);
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-color);
+            padding: 2rem 0;
+        }
+
+        .container {
+            max-width: 700px;
+        }
+
+        .card {
+            border: none;
+            border-radius: 24px;
+            box-shadow: var(--shadow-heavy);
+            overflow: hidden;
+            position: relative;
+            background: var(--white);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .card-header::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            left: -30px;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: pulse 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.1;
+            }
+        }
+
+        .card-header h4 {
+            color: var(--white);
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .header-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .card-body {
+            padding: 3rem 2.5rem;
+        }
+
+        .medical-info {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f1f8e9 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(74, 144, 226, 0.2);
+        }
+
+        .medical-info-title {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .medical-info-text {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .form-label {
+            color: var(--text-color);
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .form-label i {
+            color: var(--secondary-color);
+            width: 16px;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.9rem 1.2rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: var(--light-bg);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.15rem rgba(74, 144, 226, 0.15);
+            background: var(--white);
+            outline: none;
+        }
+
+        .form-control:hover, .form-select:hover {
+            border-color: #cbd5e0;
+            background: var(--white);
+        }
+
+        .form-control.error {
+            border-color: var(--error-color);
+            background: #fef2f2;
+        }
+
+        .text-danger {
+            color: var(--error-color);
+            font-size: 0.85rem;
+            margin-top: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem;
+            background: rgba(229, 62, 62, 0.08);
+            border-radius: 8px;
+            border-left: 4px solid var(--error-color);
+        }
+
+        .validation-message {
+            font-size: 0.8rem;
+            margin-top: 0.3rem;
+            padding: 0.3rem 0.5rem;
+            border-radius: 6px;
+        }
+
+        .validation-success {
+            color: var(--accent-color);
+            background: rgba(0, 200, 81, 0.08);
+        }
+
+        .validation-error {
+            color: var(--error-color);
+            background: rgba(229, 62, 62, 0.08);
+        }
+
+        .btn {
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #28a745 100%);
+            border: none;
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn-success:hover {
+            background: linear-gradient(135deg, #00b347 0%, #218838 100%);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            border: none;
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #5a6268 0%, #343a40 100%);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Toast notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .card-body {
+                padding: 2rem 1.5rem;
+            }
+
+            .d-flex {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .card-header h4 {
+                font-size: 1.6rem;
+            }
+
+            .container {
+                margin: 1rem auto;
+                padding: 0 1rem;
+            }
+        }
+    </style>
+</head>
+{% load widget_tweaks %}
+<body class="container mt-5">
+
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">
+                <div class="header-icon">
+                    <i class="fas fa-hospital-user"></i>
+                </div>
+                <div>
+                    <div>Sistema Médico</div>
+                    <div style="font-size: 0.8rem; opacity: 0.9; font-weight: 400;">Centro de Salud Especializado</div>
+                </div>
+            </h4>
+        </div>
+        <div class="card-body">
+            <div class="medical-info">
+                <h6 class="medical-info-title">
+                    <i class="fas fa-info-circle"></i>
+                    Información Importante
+                </h6>
+                <p class="medical-info-text">
+                    Complete todos los campos requeridos.
+                </p>
+            </div>
+
+            <form method="POST" novalidate id="medicalForm">
+                {% csrf_token %}
+
+                {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label" for="{{ field.id_for_label }}">
+                            {% if 'nombre' in field.name or 'name' in field.name %}
+                                <i class="fas fa-user"></i>
+                            {% elif 'cedula' in field.name or 'documento' in field.name or 'dni' in field.name %}
+                                <i class="fas fa-id-card"></i>
+                            {% elif 'telefono' in field.name or 'celular' in field.name or 'phone' in field.name %}
+                                <i class="fas fa-mobile-alt"></i>
+                            {% elif 'email' in field.name or 'correo' in field.name %}
+                                <i class="fas fa-envelope"></i>
+                            {% elif 'fecha' in field.name or 'date' in field.name %}
+                                <i class="fas fa-calendar-alt"></i>
+                            {% elif 'hora' in field.name or 'time' in field.name %}
+                                <i class="fas fa-clock"></i>
+                            {% elif 'doctor' in field.name or 'medico' in field.name %}
+                                <i class="fas fa-stethoscope"></i>
+                            {% elif 'especialidad' in field.name or 'specialty' in field.name %}
+                                <i class="fas fa-heartbeat"></i>
+                            {% elif 'direccion' in field.name or 'address' in field.name %}
+                                <i class="fas fa-map-marker-alt"></i>
+                            {% elif 'edad' in field.name or 'age' in field.name %}
+                                <i class="fas fa-birthday-cake"></i>
+                            {% elif 'genero' in field.name or 'sexo' in field.name %}
+                                <i class="fas fa-venus-mars"></i>
+                            {% elif 'motivo' in field.name or 'reason' in field.name %}
+                                <i class="fas fa-notes-medical"></i>
+                            {% else %}
+                                <i class="fas fa-circle-dot"></i>
+                            {% endif %}
+                            {{ field.label }}:
+                            {% if field.field.required %}
+                                <span style="color: var(--error-color);">*</span>
+                            {% endif %}
+                        </label>
+
+                        {% if field.field.widget.input_type == 'select' %}
+                            {{ field|add_class:"form-select" }}
+                        {% else %}
+                            {{ field|add_class:"form-control" }}
+                        {% endif %}
+
+                        <div class="validation-message" id="validation-{{ field.name }}"></div>
+
+                        {% if field.errors %}
+                            <div class="text-danger">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+
+                <div class="d-flex justify-content-between">
+                    <button type="submit" class="btn btn-success" id="submitBtn">
+                        <i class="fas fa-save"></i>
+                        <span class="loading-spinner"></span>
+                        <span class="btn-text">Guardar</span>
+                    </button>
+                    <a href="{% url 'inicio' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Volver al inicio
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('medicalForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const spinner = document.querySelector('.loading-spinner');
+            const btnText = document.querySelector('.btn-text');
+
+            // Función para mostrar toast
+            function showToast(message, type = 'error') {
+                const toastContainer = document.querySelector('.toast-container');
+                const toast = document.createElement('div');
+                toast.className = `alert alert-${type === 'error' ? 'danger' : 'success'} alert-dismissible fade show`;
+                toast.innerHTML = `
+                    <i class="fas fa-${type === 'error' ? 'exclamation-triangle' : 'check-circle'} me-2"></i>
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                `;
+                toastContainer.appendChild(toast);
+
+                setTimeout(() => {
+                    if (toast.parentNode) {
+                        toast.remove();
+                    }
+                }, 5000);
+            }
+
+            // ===== VALIDACIÓN DE CÉDULA Y CELULAR =====
+            function setupValidation() {
+                const cedulaInputs = document.querySelectorAll('input[name*="cedula"], input[name*="documento"], input[name*="dni"]');
+                const celularInputs = document.querySelectorAll('input[name*="celular"], input[name*="telefono"], input[name*="phone"]');
+
+                // VALIDAR CÉDULAS - LÍNEAS 185-220
+                cedulaInputs.forEach(input => {
+                    const validationMsg = document.getElementById(`validation-${input.name}`);
+
+                    input.addEventListener('input', function() {
+                        // Solo permite números
+                        this.value = this.value.replace(/\D/g, '');
+
+                        // Máximo 10 dígitos
+                        if (this.value.length > 10) {
+                            this.value = this.value.slice(0, 10);
+                        }
+
+                        // Validación en tiempo real
+                        if (this.value.length === 0) {
+                            this.classList.remove('error');
+                            validationMsg.textContent = '';
+                            validationMsg.className = 'validation-message';
+                        } else if (this.value.length < 10) {
+                            this.classList.add('error');
+                            validationMsg.textContent = `Cédula: ${this.value.length}/10 dígitos`;
+                            validationMsg.className = 'validation-message validation-error';
+                        } else if (this.value.length === 10) {
+                            this.classList.remove('error');
+                            validationMsg.textContent = '✓ Cédula válida (10 números)';
+                            validationMsg.className = 'validation-message validation-success';
+                        }
+                    });
+
+                    // Agregar atributo maxlength
+                    input.setAttribute('maxlength', '10');
+                    input.setAttribute('pattern', '[0-9]{10}');
+                    input.setAttribute('title', 'Debe contener exactamente 10 números');
+                });
+
+                // VALIDAR CELULARES - LÍNEAS 221-256
+                celularInputs.forEach(input => {
+                    const validationMsg = document.getElementById(`validation-${input.name}`);
+
+                    input.addEventListener('input', function() {
+                        // Solo permite números
+                        this.value = this.value.replace(/\D/g, '');
+
+                        // Máximo 10 dígitos
+                        if (this.value.length > 10) {
+                            this.value = this.value.slice(0, 10);
+                        }
+
+                        // Validación en tiempo real
+                        if (this.value.length === 0) {
+                            this.classList.remove('error');
+                            validationMsg.textContent = '';
+                            validationMsg.className = 'validation-message';
+                        } else if (this.value.length < 10) {
+                            this.classList.add('error');
+                            validationMsg.textContent = `Celular: ${this.value.length}/10 dígitos`;
+                            validationMsg.className = 'validation-message validation-error';
+                        } else if (this.value.length === 10) {
+                            this.classList.remove('error');
+                            validationMsg.textContent = '✓ Celular válido (10 números)';
+                            validationMsg.className = 'validation-message validation-success';
+                        }
+                    });
+
+                    // Agregar atributo maxlength
+                    input.setAttribute('maxlength', '10');
+                    input.setAttribute('pattern', '[0-9]{10}');
+                    input.setAttribute('title', 'Debe contener exactamente 10 números');
+                });
+            }
+
+            // VALIDACIÓN DEL FORMULARIO AL ENVIAR - LÍNEAS 258-290
+            form.addEventListener('submit', function(e) {
+                let hasErrors = false;
+                const cedulaInputs = document.querySelectorAll('input[name*="cedula"], input[name*="documento"], input[name*="dni"]');
+                const celularInputs = document.querySelectorAll('input[name*="celular"], input[name*="telefono"], input[name*="phone"]');
+
+                // Validar cédulas
+                cedulaInputs.forEach(input => {
+                    if (input.value && input.value.length !== 10) {
+                        e.preventDefault();
+                        input.classList.add('error');
+                        input.focus();
+                        showToast('La cédula debe tener exactamente 10 números');
+                        hasErrors = true;
+                    }
+                });
+
+                // Validar celulares
+                celularInputs.forEach(input => {
+                    if (input.value && input.value.length !== 10) {
+                        e.preventDefault();
+                        input.classList.add('error');
+                        input.focus();
+                        showToast('El celular debe tener exactamente 10 números');
+                        hasErrors = true;
+                    }
+                });
+
+                // Si no hay errores, mostrar loading
+                if (!hasErrors) {
+                    submitBtn.disabled = true;
+                    spinner.style.display = 'inline-block';
+                    btnText.textContent = 'Procesando...';
+                }
+            });
+
+            // Inicializar validaciones
+            setupValidation();
+
+            // Validación de fechas
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const selectedDate = new Date(this.value);
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+
+                    if (selectedDate < today) {
+                        this.classList.add('error');
+                        showToast('No puede seleccionar fechas pasadas');
+                    } else {
+                        this.classList.remove('error');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
